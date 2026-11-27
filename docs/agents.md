@@ -88,6 +88,21 @@ Write all files completely with no placeholders, no TODOs, and no omitted code. 
    - Auto-save user settings on successful start or form close, and reload them on startup (fail gracefully if the settings file is missing or corrupted).
 
 ---
+## 6. Real-Time Progress Bar, Speed & ETA
+Add a **"Show Overall Progress Bar & ETA (Pre-scans total size)"** checkbox (Checked by default):
+
+- **When Checked (True Progress Mode):**
+  1. **Phase 1 (Pre-Scan):** Update status to `"Scanning files..."` with a `Marquee` progress bar. Run a silent dry run (`robocopy <src> <dest> /E /L /NFL /NDL /NP /NJH /BYTES` + active `/XD` exclusions) and parse the `Files :` and `Bytes :` totals from the summary table.
+  2. **Phase 2 (Copy & Track):** Switch the `ProgressBar` to `Continuous` (0–100%). Run the real `robocopy` command with `/BYTES /NP /NDL` (omitting `/NFL` so each copied/skipped file outputs a line).
+  3. As each line streams from `OutputDataReceived`, parse the file size in bytes and filename. Increment `completedFiles` and `completedBytes`, and throttle UI updates (every ~150ms via a `System.Windows.Forms.Timer` or timestamp check so WinForms never lags) to update:
+     - `ProgressBar.Value` (0–100%)
+     - **Status label:** e.g., `64% — 1,420 / 2,210 files (1.2 GB / 1.9 GB)`
+     - **Speed & ETA label:** e.g., `48.5 MB/s — Est. 00:00:14 remaining`
+     - **Current File label:** Truncated path of the file currently being processed.
+
+- **When Unchecked (Max Speed / No Pre-Scan Mode):**
+  - Skip Phase 1. Run `robocopy` with `/NFL /NP` (keep directory names visible by omitting `/NDL`).
+  - Show a `Marquee` progress bar, live elapsed timer (`HH:MM:SS`), and update the **Current Folder** label whenever a new directory line arrives so the user can see live progress without pre-scan overhead.
 
 # Deliverables
 1. Output the complete code for every file in the project structure listed above.
