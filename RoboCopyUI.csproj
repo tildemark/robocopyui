@@ -12,10 +12,10 @@
     <RootNamespace>RoboCopyUI</RootNamespace>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <Product>RoboCopyUI</Product>
-    <Version>1.0.1</Version>
-    <AssemblyVersion>1.0.1.0</AssemblyVersion>
-    <FileVersion>1.0.1.0</FileVersion>
-    <InformationalVersion>1.0.1</InformationalVersion>
+    <Version>1.0.2</Version>
+    <AssemblyVersion>1.0.2.0</AssemblyVersion>
+    <FileVersion>1.0.2.0</FileVersion>
+    <InformationalVersion>1.0.2</InformationalVersion>
     <Authors>Alfredo Sanchez Jr</Authors>
     <Company>Alfredo Sanchez Jr (@tildemark)</Company>
     <Copyright>Copyright © 2026 Alfredo Sanchez Jr. All rights reserved.</Copyright>
@@ -27,6 +27,7 @@
   <ItemGroup>
     <EmbeddedResource Include="Assets\app.ico" LogicalName="RoboCopyUI.Assets.app.ico" />
     <EmbeddedResource Include="Assets\app-icon-128.png" LogicalName="RoboCopyUI.Assets.app-icon-128.png" />
+    <EmbeddedResource Include="Assets\vector4-logo-64.png" LogicalName="RoboCopyUI.Assets.vector4-logo-64.png" />
   </ItemGroup>
 
 </Project>

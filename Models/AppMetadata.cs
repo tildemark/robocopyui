@@ -89,12 +89,19 @@ public static class AppMetadata
     /// <summary>
     /// Loads the embedded 128x128 rounded app logo PNG for the About dialog.
     /// </summary>
-    public static Image? LoadAppLogoImage()
+    public static Image? LoadAppLogoImage() => LoadEmbeddedImage("RoboCopyUI.Assets.app-icon-128.png");
+
+    /// <summary>
+    /// Loads the embedded 64x64 Vector4 company logo PNG for the About dialog.
+    /// </summary>
+    public static Image? LoadCompanyLogoImage() => LoadEmbeddedImage("RoboCopyUI.Assets.vector4-logo-64.png");
+
+    private static Image? LoadEmbeddedImage(string resourceName)
     {
         try
         {
             using Stream? stream = Assembly.GetExecutingAssembly()
-                .GetManifestResourceStream("RoboCopyUI.Assets.app-icon-128.png");
+                .GetManifestResourceStream(resourceName);
             if (stream is not null)
             {
                 // Copy into a detached Bitmap so the underlying resource stream can be disposed safely.

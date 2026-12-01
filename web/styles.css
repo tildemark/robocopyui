@@ -798,6 +798,24 @@ tr:last-child td {
   gap: 16px;
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.15s ease;
+}
+
+.company-logo:hover {
+  transform: scale(1.08);
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;

@@ -14,6 +14,7 @@ public sealed class AboutForm : Form
     private Button _btnCopyInfo = null!;
     private readonly System.Windows.Forms.Timer _copyResetTimer;
     private Image? _logoImage;
+    private Image? _companyLogoImage;
 
     public AboutForm(string settingsFilePath)
     {
@@ -125,6 +126,24 @@ public sealed class AboutForm : Form
         panel.Controls.Add(badge);
         panel.Controls.Add(lblTitle);
         panel.Controls.Add(lblTagline);
+
+        _companyLogoImage = AppMetadata.LoadCompanyLogoImage();
+        if (_companyLogoImage is not null)
+        {
+            var companyLogoBox = new PictureBox
+            {
+                Image = _companyLogoImage,
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Size = new Size(40, 40),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Location = new Point(panel.Width - 54, 18),
+                BackColor = Color.Transparent,
+                Cursor = Cursors.Hand
+            };
+            companyLogoBox.Click += (_, _) => OpenExternalUrl(AppMetadata.DeveloperWebsiteUrl);
+            panel.Controls.Add(companyLogoBox);
+        }
+
         return panel;
     }
 
@@ -422,6 +441,7 @@ public sealed class AboutForm : Form
         {
             _copyResetTimer.Dispose();
             _logoImage?.Dispose();
+            _companyLogoImage?.Dispose();
         }
 
         base.Dispose(disposing);
