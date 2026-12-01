@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoboCopyUI — Fast, Safe Windows File Copier for Massive Transfers</title>
+  <meta name="description" content="Copy massive movie libraries, PC game collections, photo archives, and codebases across NVMe SSDs, SATA SSDs, and external HDDs at full speed—with auto drive detection, safe resume, real-time ETA, and Fast Delete.">
+  <meta property="og:title" content="RoboCopyUI — Fast, Safe Windows File Copier">
+  <meta property="og:description" content="Storage-aware Windows GUI for robocopy with auto drive detection (NVMe/SATA/HDD), safe resume, real-time ETA, /MOVE, and Fast Delete (/MIR).">
+  <meta property="og:url" content="https://robocopyui.sanchez.ph/">
+  <meta property="og:image" content="https://robocopyui.sanchez.ph/store-logo-300x300.png">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://robocopyui.sanchez.ph/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="favicon.png" alt="RoboCopyUI icon" width="34" height="34">
+        <span>RoboCopyUI</span>
+        <span class="brand-version">v<span data-cfg="version">1.0.0</span></span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#storage">HDD vs SSD</a>
+        <a href="#exit-codes">Exit Codes</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a class="btn btn-primary btn-sm" href="download.html">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Native Windows Desktop App &bull; Zero Telemetry &bull; 100% Offline
+        </div>
+
+        <h1>
+          Copy massive folders at full speed.<br>
+          <span class="gradient-text">Without thrashing your drives.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <strong>RoboCopyUI</strong> is a lightweight, zero-dependency Windows GUI for Microsoft's
+          built-in <code>robocopy</code>. Built for anything that takes hours to copy—from a friend's
+          movie collection, PC game libraries, and photo archives to massive developer repositories—with
+          <strong>automatic drive detection</strong>, safe resume, real-time speed &amp; ETA, and
+          instant <strong>Fast Delete</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="download.html">
+            Download for Windows
+          </a>
+          <a class="btn btn-secondary btn-lg" data-cfg-href="githubUrl" href="https://github.com/tildemark/robocopyui" target="_blank" rel="noopener noreferrer">
+            View Source on GitHub
+          </a>
+        </div>
+
+        <div class="trust-pills">
+          <span><span class="check">&#10003;</span> Windows 10 &amp; 11 (64-bit)</span>
+          <span><span class="check">&#10003;</span> Microsoft Store &amp; Standalone .exe</span>
+          <span><span class="check">&#10003;</span> Safe Resume on Interrupted Transfers</span>
+          <span><span class="check">&#10003;</span> No Tracking or Cloud Calls</span>
+        </div>
+
+        <!-- Interactive Live Command Simulator -->
+        <div class="sim-window" aria-label="Interactive RoboCopyUI command preview">
+          <div class="sim-titlebar">
+            <div class="sim-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span>RoboCopyUI v<span data-cfg="version">1.0.0</span> — Interactive Command Preview</span>
+            <span class="sim-badge">TRY LIVE</span>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-grid-2">
+              <div class="sim-field">
+                <label for="simDriveType">Destination Drive Type</label>
+                <select id="simDriveType" class="sim-select">
+                  <option value="hdd" selected>HDD / USB</option>
+                  <option value="sata">SATA SSD</option>
+                  <option value="nvme">NVMe SSD</option>
+                </select>
+              </div>
+              <div class="sim-field">
+                <label for="simThreads">Multi-Thread Count (/MT:1–128)</label>
+                <input id="simThreads" class="sim-input" type="number" min="1" max="128" value="16" disabled>
+              </div>
+            </div>
+
+            <div class="sim-controls-row">
+              <label class="sim-chip"><input id="simProgress" type="checkbox" checked> Show Overall Progress &amp; ETA</label>
+              <label class="sim-chip"><input id="simDryRun" type="checkbox"> Dry Run (/L)</label>
+              <label class="sim-chip" style="color: #fca5a5;"><input id="simMoveDelete" type="checkbox"> Copy &amp; Delete (/MOVE)</label>
+              <label class="sim-chip" style="color: #fca5a5;"><input id="simFastDeleteOnly" type="checkbox"> Fast Delete Only (/MIR)</label>
+              <label class="sim-chip"><input class="sim-excl" type="checkbox" value="node_modules" checked> Exclude <code>node_modules</code></label>
+              <label class="sim-chip"><input class="sim-excl" type="checkbox" value=".git"> Exclude <code>.git</code></label>
+              <label class="sim-chip"><input class="sim-excl" type="checkbox" value="dist"> Exclude <code>dist</code></label>
+            </div>
+            <div id="simDriveHint" style="font-size: 0.82rem; color: #fcd34d; margin-top: -6px;">
+              Auto-detected: HDD / USB (E:) — Single-Threaded, Prevents Thrashing (no /MT)
+            </div>
+
+            <div class="sim-cmd-box">
+              <code id="simCmdOutput" class="sim-cmd-text">robocopy D:\Projects\my-monorepo E:\Backups\my-monorepo /E /R:2 /W:2 /BYTES /NP /NDL /XD node_modules</code>
+              <button id="simCopyBtn" class="btn btn-secondary btn-sm" type="button">Copy</button>
+            </div>
+
+            <div class="sim-progress-card">
+              <div class="sim-progress-bar" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+                <div class="sim-progress-fill"></div>
+              </div>
+              <div class="sim-progress-meta">
+                <span id="simModeStatus"><strong>64%</strong> — 1,420 / 2,210 files (1.2 GB / 1.9 GB) &bull; 48.5 MB/s — Est. 00:00:14 remaining</span>
+                <span>Elapsed: <code>00:00:25</code></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for any transfer that takes hours</h2>
+          <p>Windows Explorer stalls on huge folders, thrashes external hard drives, and forces you to start over if a cable unplugs. RoboCopyUI handles terabyte-scale jobs effortlessly.</p>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: 24px;">
+          <article class="card">
+            <div class="card-icon amber">MEDIA</div>
+            <h3>Movie &amp; Photo Collections</h3>
+            <p>Copy a friend's 2 TB movie library or RAW photo archive onto an external USB HDD without head thrashing—and resume right where you left off if interrupted.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon green">GAMES</div>
+            <h3>PC Game Libraries</h3>
+            <p>Migrate 100+ GB Steam, Epic, or modded game folders between NVMe and SATA SSDs at full multi-threaded speed with live MB/s throughput and ETA.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">DEV</div>
+            <h3>Massive Codebases &amp; Cleanup</h3>
+            <p>Skip <code>node_modules</code>, <code>.git</code>, and build folders in one click, or wipe stubborn multi-gigabyte folders in seconds using Fast Delete Only (<code>/MIR</code>).</p>
+          </article>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">AUTO</div>
+            <h3>Auto Drive Detection</h3>
+            <p>Automatically detects <strong>NVMe SSD</strong> (<code>/MT:32</code>), <strong>SATA SSD</strong> (<code>/MT:8</code>), <strong>HDD</strong>, <strong>USB</strong>, or <strong>Network Share</strong> (no `/MT`) with zero admin privileges required.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon green">/E</div>
+            <h3>Effortless Safe Resume</h3>
+            <p>Interrupted by a power cut, unplugged USB drive, or manual cancel? Re-run the job and identical files are skipped automatically while incomplete files are cleanly overwritten.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">%</div>
+            <h3>True Progress Bar, Speed &amp; ETA</h3>
+            <p>Phase 1 pre-scan computes exact total files and bytes; Phase 2 streams live percentage, MB/s speed, ETA, and current file—or toggle Max Speed mode to skip pre-scanning.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon amber">/MIR</div>
+            <h3>Fast Delete &amp; Copy-Then-Delete</h3>
+            <p>Use <strong>Copy &amp; Delete (<code>/MOVE</code>)</strong> to free space after copying, or <strong>Fast Delete Only (<code>/MIR</code>)</strong> to permanently wipe massive folders in seconds—protected by confirmation dialogs and system-folder guardrails.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon green">SAFE</div>
+            <h3>Strict Pre-Flight Guardrails</h3>
+            <p>Blocks missing sources, identical paths, recursive destination-inside-source copies, and drive-root/Windows-folder deletions. Includes Dry Run (<code>/L</code>) previews and instant cancel.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">0-7</div>
+            <h3>Clear Exit Code Decoding</h3>
+            <p>Translates Robocopy's bitwise exit codes into a color-coded status banner so you immediately know whether a transfer succeeded, synced with extras, or hit a locked file.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HDD vs SSD Section -->
+    <section id="storage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Auto-tuned for HDD, SATA SSD, and NVMe</h2>
+          <p>Passing <code>/MT:32</code> blindly to an external spinning hard drive can cut transfer speed by 5&times; due to random head seeks. RoboCopyUI detects your destination drive and tunes threading automatically.</p>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="pill pill-amber">Mechanical &amp; External</span>
+            <h3 style="margin-top: 12px;">HDD / USB (No /MT)</h3>
+            <p>Copies sequentially one file at a time so spinning platters never thrash.</p>
+            <ul>
+              <li>Ideal for external USB movie/backup drives</li>
+              <li>Locks Thread Count to prevent accidental thrashing</li>
+              <li>Sustains smooth sequential write speeds</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-blue">Balanced Flash</span>
+            <h3 style="margin-top: 12px;">SATA SSD (/MT:8)</h3>
+            <p>Auto-presets 8 parallel threads tailored to SATA/AHCI queue limits (~550 MB/s).</p>
+            <ul>
+              <li>Fast small-file throughput without CPU/NTFS contention</li>
+              <li>Customizable from 1 to 128 threads anytime</li>
+              <li>Great for secondary game and project drives</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-green">Maximum Throughput</span>
+            <h3 style="margin-top: 12px;">NVMe SSD (/MT:32)</h3>
+            <p>Auto-presets 32 parallel threads to saturate high-queue PCIe NVMe flash.</p>
+            <ul>
+              <li>Blasts through huge game libraries and monorepos</li>
+              <li>Pairs with Quiet Logging to eliminate console I/O lag</li>
+              <li>Safe retry defaults (<code>/R:2 /W:2</code>) avoid hangs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exit Codes -->
+    <section id="exit-codes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Robocopy exit codes, decoded automatically</h2>
+          <p>Unlike standard CLI tools, Robocopy treats exit codes <code>0</code> through <code>7</code> as success. RoboCopyUI highlights every result clearly.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exit Code</th>
+                <th>Banner Status</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0</code></td>
+                <td><span class="pill pill-green">Success</span></td>
+                <td>No files copied — source and destination are already in sync.</td>
+              </tr>
+              <tr>
+                <td><code>1</code></td>
+                <td><span class="pill pill-green">Success</span></td>
+                <td>One or more files were copied successfully.</td>
+              </tr>
+              <tr>
+                <td><code>2</code>, <code>4</code>, <code>3–7</code></td>
+                <td><span class="pill pill-green">Success</span></td>
+                <td>Transfer succeeded with extra or mismatched files/directories detected (bitwise combination of 1, 2, 4).</td>
+              </tr>
+              <tr>
+                <td><code>8+</code> / <code>16</code></td>
+                <td><span class="pill pill-red">Error</span></td>
+                <td>Some files failed to copy (retry limit exceeded) or a serious error occurred.</td>
+              </tr>
+              <tr>
+                <td>Cancelled</td>
+                <td><span class="pill pill-amber">Cancelled</span></td>
+                <td>Process tree terminated cleanly by user; re-run anytime to resume safely.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready for faster, safer Windows file copies?</h2>
+            <p>Install RoboCopyUI from the Microsoft Store or grab the standalone portable <code>.exe</code>—completely free, zero dependencies, and 100% offline.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn-primary btn-lg" href="download.html">Go to Downloads</a>
+            <a class="btn btn-secondary btn-lg" href="privacy.html">Read Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        &copy; 2026 <strong data-cfg="developerName">Alfredo Sanchez Jr</strong> (<span data-cfg="developerHandle">@tildemark</span>) &bull; RoboCopyUI v<span data-cfg="version">1.0.0</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="download.html">Download</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a data-cfg-href="githubUrl" href="https://github.com/tildemark/robocopyui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a data-cfg-mailto="true" href="mailto:tildemark@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

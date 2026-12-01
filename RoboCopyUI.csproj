@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+
+    <AssemblyName>RoboCopyUI</AssemblyName>
+    <RootNamespace>RoboCopyUI</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Product>RoboCopyUI</Product>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <InformationalVersion>1.0.0</InformationalVersion>
+    <Authors>Alfredo Sanchez Jr</Authors>
+    <Company>Alfredo Sanchez Jr (@tildemark)</Company>
+    <Copyright>Copyright © 2026 Alfredo Sanchez Jr. All rights reserved.</Copyright>
+    <Description>Fast, safe, storage-aware Windows Forms GUI wrapper for Windows robocopy.</Description>
+    <PackageProjectUrl>https://robocopyui.sanchez.ph</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/tildemark/robocopyui</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\app.ico" LogicalName="RoboCopyUI.Assets.app.ico" />
+    <EmbeddedResource Include="Assets\app-icon-128.png" LogicalName="RoboCopyUI.Assets.app-icon-128.png" />
+  </ItemGroup>
+
+</Project>

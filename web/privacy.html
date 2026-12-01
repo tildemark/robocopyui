@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — RoboCopyUI</title>
+  <meta name="description" content="Privacy Policy for RoboCopyUI desktop software and robocopyui.sanchez.ph. Zero data collection, zero telemetry, 100% offline operation.">
+  <link rel="canonical" href="https://robocopyui.sanchez.ph/privacy.html">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="favicon.png" alt="RoboCopyUI icon" width="34" height="34">
+        <span>RoboCopyUI</span>
+        <span class="brand-version">v<span data-cfg="version">1.0.0</span></span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav id="navLinks" class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <span class="pill pill-green">Zero Data Collection</span>
+        <h1>Privacy Policy</h1>
+        <p>Effective Date: <strong data-cfg="releaseDate">December 2026</strong> &bull; Applies to the <strong>RoboCopyUI</strong> Windows application and <code>robocopyui.sanchez.ph</code>.</p>
+      </div>
+    </section>
+
+    <article class="legal-content">
+      <div class="container-narrow">
+        <div class="legal-callout">
+          <strong>Plain-English Summary:</strong> RoboCopyUI does <strong>not</strong> collect, transmit, sell, or share any personal information, file names, file contents, or usage telemetry. Everything happens 100% locally on your Windows PC.
+        </div>
+
+        <h2>1. Information We Do Not Collect</h2>
+        <p>The <strong>RoboCopyUI</strong> desktop application operates completely offline and makes no network requests unless you explicitly click an external link (such as the Website, GitHub, Privacy Policy, or Terms of Service links inside the <em>About</em> dialog). Specifically, RoboCopyUI does <strong>not</strong> collect:</p>
+        <ul>
+          <li>Personal identifiers (name, email address, IP address, or Microsoft Account information).</li>
+          <li>File contents, directory structures, folder paths, or file metadata processed by <code>robocopy</code>.</li>
+          <li>Analytics, crash reports, usage telemetry, or advertising identifiers.</li>
+        </ul>
+
+        <h2>2. Local Data Stored on Your Device</h2>
+        <p>To remember your preferred folder paths, drive mode, thread count, retry settings, and folder exclusions between sessions, RoboCopyUI saves a plain JSON configuration file exclusively on your local computer at:</p>
+        <pre class="code-block">%AppData%\RoboCopyUI\settings.json</pre>
+        <p>This file never leaves your computer. You can inspect, edit, or delete it at any time—including by clicking the settings path inside the app's <strong>About</strong> window.</p>
+
+        <h2>3. File System Access</h2>
+        <p>RoboCopyUI accesses only the Source and Destination directories that you explicitly select or drop into the interface, solely for executing Windows' built-in <code>robocopy.exe</code> utility at your request.</p>
+
+        <h2>4. Microsoft Store &amp; Distribution Platforms</h2>
+        <p>If you install RoboCopyUI through the <strong>Microsoft Store</strong>, Microsoft may independently collect download statistics, crash diagnostics, or purchase/install metrics in accordance with the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>. The developer only receives anonymized, aggregate store analytics provided by Microsoft Partner Center and cannot identify individual users.</p>
+        <p>If you download the standalone executable from <strong>GitHub Releases</strong>, GitHub's standard privacy practices apply to your download request.</p>
+
+        <h2>5. Website (robocopyui.sanchez.ph)</h2>
+        <p>The official website at <code>https://robocopyui.sanchez.ph</code> is a static informational site. It does not set advertising cookies, does not run third-party ad trackers, and does not require account registration. Our hosting/DNS provider may maintain standard transient server access logs (such as IP address and request timestamp) strictly for security and uptime purposes.</p>
+
+        <h2>6. Children's Privacy</h2>
+        <p>Because RoboCopyUI collects no personal data from any user, it does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).</p>
+
+        <h2>7. Changes to This Privacy Policy</h2>
+        <p>If future versions of RoboCopyUI ever introduce optional online features or changes to this policy, we will update this page and revise the Effective Date above prior to releasing those changes.</p>
+
+        <h2>8. Contact</h2>
+        <p>If you have any questions about this Privacy Policy, please contact the developer:</p>
+        <ul>
+          <li><strong>Developer:</strong> <span data-cfg="developerName">Alfredo Sanchez Jr</span> (<span data-cfg="developerHandle">@tildemark</span>)</li>
+          <li><strong>Email:</strong> <a data-cfg-mailto="true" href="mailto:tildemark@gmail.com">tildemark@gmail.com</a></li>
+          <li><strong>Website:</strong> <a href="https://robocopyui.sanchez.ph">https://robocopyui.sanchez.ph</a></li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        &copy; 2026 <strong data-cfg="developerName">Alfredo Sanchez Jr</strong> &bull; RoboCopyUI
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
