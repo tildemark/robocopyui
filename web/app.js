@@ -88,11 +88,16 @@
       }
 
       if (isDeleteOnly) {
-        const parts = ["robocopy", "<empty_temp_dir>", quoteIfNeeded("D:\\Old-Backups\\huge-folder"), "/MIR"];
+        const tempDir = '"%TEMP%\\RoboCopyUI_Empty"';
+        const target = quoteIfNeeded("D:\\Old-Backups\\huge-folder");
+        const parts = ["robocopy", tempDir, target, "/MIR"];
         if (isMultiThreaded) parts.push("/MT:" + t);
         if (dryRunEl && dryRunEl.checked) parts.push("/L");
         parts.push("/R:2", "/W:2", "/NFL", "/NDL", "/NP");
-        cmdOutput.textContent = parts.join(" ");
+        const cmd = dryRunEl && dryRunEl.checked
+          ? "mkdir " + tempDir + " & " + parts.join(" ") + " & rmdir " + tempDir
+          : "mkdir " + tempDir + " & " + parts.join(" ") + " & rmdir " + target + " & rmdir " + tempDir;
+        cmdOutput.textContent = cmd;
         if (modeLabel) {
           modeLabel.textContent = "Fast Delete Only (/MIR) — Permanently wipes folder in seconds (bypasses Recycle Bin)";
         }

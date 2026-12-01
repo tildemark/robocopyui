@@ -338,9 +338,26 @@ public sealed partial class RobocopyService
     /// </summary>
     public static string BuildCommandPreview(CopyOptions options)
     {
-        IReadOnlyList<string> args = options.FastDeleteOnly
-            ? BuildFastDeleteArguments(options, "<empty_temp_dir>")
-            : BuildCopyArguments(options);
+        if (options.FastDeleteOnly)
+        {
+            const string tempPlaceholder = "%TEMP%\\RoboCopyUI_Empty";
+            IReadOnlyList<string> delArgs = BuildFastDeleteArguments(options, tempPlaceholder);
+            string robocopyCmd = FormatRobocopyCommand(delArgs, "<empty_dir>", "<folder_to_delete>");
+            string targetPreview = string.IsNullOrEmpty(delArgs[1])
+                ? "<folder_to_delete>"
+                : FormatArgumentForPreview(delArgs[1]);
+
+            return options.DryRun
+                ? $"mkdir \"{tempPlaceholder}\" & {robocopyCmd} & rmdir \"{tempPlaceholder}\""
+                : $"mkdir \"{tempPlaceholder}\" & {robocopyCmd} & rmdir {targetPreview} & rmdir \"{tempPlaceholder}\"";
+        }
+
+        IReadOnlyList<string> args = BuildCopyArguments(options);
+        return FormatRobocopyCommand(args, "<source>", "<destination>");
+    }
+
+    private static string FormatRobocopyCommand(IReadOnlyList<string> args, string emptyFirstPlaceholder, string emptySecondPlaceholder)
+    {
         var sb = new StringBuilder("robocopy");
 
         for (int i = 0; i < args.Count; i++)
@@ -348,11 +365,11 @@ public sealed partial class RobocopyService
             string arg = args[i];
             if (i == 0 && string.IsNullOrEmpty(arg))
             {
-                arg = "<source>";
+                arg = emptyFirstPlaceholder;
             }
             else if (i == 1 && string.IsNullOrEmpty(arg))
             {
-                arg = options.FastDeleteOnly ? "<folder_to_delete>" : "<destination>";
+                arg = emptySecondPlaceholder;
             }
 
             sb.Append(' ');
@@ -620,7 +637,7 @@ public sealed partial class RobocopyService
                 false);
 
             IReadOnlyList<string> deleteArgs = BuildFastDeleteArguments(snapshot, emptyDir);
-            onLogLine($"[RoboCopyUI] > {BuildCommandPreview(snapshot)}", false);
+            onLogLine($"[RoboCopyUI] > {FormatRobocopyCommand(deleteArgs, emptyDir, targetDir)}", false);
 
             _copyPhaseStopwatch.Restart();
             int exitCode = await RunProcessAsync(

@@ -5,7 +5,7 @@
  */
 window.ROBOCOPYUI_CONFIG = {
   appName: "RoboCopyUI",
-  version: "1.0.0",
+  version: "1.0.1",
   releaseDate: "December 2026",
   developerName: "Alfredo Sanchez Jr",
   developerHandle: "@tildemark",
